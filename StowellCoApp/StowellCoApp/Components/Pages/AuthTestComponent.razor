@@ -1,0 +1,15 @@
+﻿@page "/whoami"
+@attribute [Authorize]
+
+<h3>User Info</h3>
+
+<AuthorizeView>
+    <Authorized>
+        <p>Authenticated: @context.User.Identity?.IsAuthenticated</p>
+        <p>Name: @context.User.Identity?.Name</p>
+    </Authorized>
+
+    <NotAuthorized>
+        <p>Not authenticated</p>
+    </NotAuthorized>
+</AuthorizeView>
